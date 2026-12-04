@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
+@theme {
+  --color-olive-950: #11160f;
+  --color-olive-900: #1b2318;
+  --color-olive-850: #222c1e;
+  --color-olive-800: #2a3625;
+  --color-olive-750: #33412d;
+  --color-olive-700: #3f5038;
+  --color-olive-600: #556b4d;
+
+  --color-party-lime: #cef06a;
+  --color-party-lime-muted: #b9dc52;
+  --color-party-lavender: #d3c4fa;
+  --color-party-lavender-dark: #bea9f4;
+  --color-party-cream: #f4efe2;
+  --color-party-cream-dark: #e5dec9;
+  --color-party-sky: #b8dfd8;
+  --color-party-peach: #f2cca6;
+  --color-party-coral: #e8a598;
+
+  --color-party-dark: #1b2318;
+  --color-party-card: #212b1d;
+  --color-party-card-hover: #283423;
+  --color-party-border: #364531;
+  --color-party-border-light: #495d42;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1b2318;
+  --foreground: #f4efe2;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1b2318;
+  color: #f4efe2;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #cef06a;
+  color: #11160f;
+}
+
+/* Custom scrollbar matching dark olive PartyRock canvas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1b2318;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #364531;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #495d42;
+}
+
+/* Crisp Swiss / Neo-brutalist card shadows */
+.party-shadow-ink {
+  box-shadow: 4px 4px 0px 0px #0f140d;
+}
+
+.party-shadow-ink-lg {
+  box-shadow: 6px 6px 0px 0px #0f140d;
+}
+
+.party-shadow-olive {
+  box-shadow: 4px 4px 0px 0px #364531;
+}
+
+/* Subtle architectural dot-grid background */
+.party-grid-pattern {
+  background-image: radial-gradient(rgba(244, 239, 226, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.party-grid-pattern-subtle {
+  background-image: radial-gradient(rgba(206, 240, 106, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

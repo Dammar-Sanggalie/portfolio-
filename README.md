@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Website — Dammar Sanggalie
 
-## Getting Started
+Website portofolio developer modern (*Playful Modern Editorial UI with Matte Color Blocking & Swiss Grid Layout*).
 
-First, run the development server:
+---
+
+## Karakteristik Desain
+- **Background Utama:** *Dark Olive Green* (`#1b2318`) dengan aksen dot-grid halus.
+- **Color Blocking:**
+  - **Chartreuse Lime** (`#cef06a`): Tombol aksi utama, sorotan sistem backend, dan badge status.
+  - **Soft Lilac** (`#d3c4fa`): Blok pendidikan, metadata proyek, dan ringkasan peran.
+  - **Warm Cream** (`#f4efe2`): Kartu kepemimpinan, catatan teknis, dan teks utama.
+  - **Soft Sage Mint** (`#b8dfd8`): Aksen kategori & database/cloud.
+- **Fitur Interaktif:**
+  - **Hero Profile Overview:** Kartu profil dengan tab interaktif (`Profile`, `Academic`, `Focus`).
+  - **Profile Explorer:** Pencarian & filter fokus peran untuk melihat ringkasan, bukti implementasi, dan stack terkait.
+  - **Interactive Project Deep Dive:** Modal detail arsitektur, teknologi, dan fitur proyek.
+  - **Supabase Contact Form:** Formulir pesan yang mendukung penyimpanan ke PostgreSQL Supabase dengan *local fallback*.
+
+---
+
+## Tech Stack
+- **Frontend Framework:** Next.js 16 (App Router) + TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React + Custom SVG Brand Icons
+- **Backend & Database:** Supabase (PostgreSQL)
+- **Deployment Target:** Vercel
+
+---
+
+## Struktur Direktori
+```text
+├── app/
+│   ├── globals.css          # Tema warna olive & color-blocking utilities
+│   ├── layout.tsx           # SEO metadata Dammar Sanggalie
+│   └── page.tsx             # Halaman utama
+├── components/
+│   ├── navbar.tsx           # Floating header navigation
+│   ├── hero.tsx             # Editorial hero, interactive Profile Widget, stat blocks
+│   ├── bento-overview.tsx   # Bento grid "Who I Am"
+│   ├── profile-explorer.tsx # Eksplorasi ringkasan peran & kata kunci profil
+│   ├── projects-section.tsx # Filterable project showcase (8 proyek)
+│   ├── project-modal.tsx    # Modal detail arsitektur teknis proyek
+│   ├── experience-section.tsx # Timeline Sagasitas, Diginesa, HIMA, & Hackathon ITB
+│   ├── skills-section.tsx   # Matriks keahlian teknis & manajemen
+│   ├── contact-section.tsx  # Formulir pesan & kontak (Email, LinkedIn, GitHub)
+│   ├── footer.tsx           # Footer navigasi
+│   └── icons.tsx            # SVG icons (GitHub, LinkedIn)
+├── data/
+│   └── portfolio-data.ts    # Master data profil & proyek Dammar Sanggalie
+├── lib/
+│   └── supabase.ts          # Supabase client & fallback handler
+├── supabase/
+│   └── schema.sql           # Skrip SQL tabel contact_messages & project_reactions
+├── postcss.config.mjs
+├── package.json
+└── README.md
+```
+
+---
+
+## Menjalankan Secara Lokal
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buka browser di [http://localhost:3000](http://localhost:3000).
