@@ -2,6 +2,7 @@
 
 import { MapPin, Calendar, Trophy } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { ScrollReveal } from "@/components/scroll-motion";
 
 export default function ExperienceSection() {
   const { experiences, achievements } = PORTFOLIO_DATA;
@@ -27,20 +28,23 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className="scroll-mt-20 py-20 bg-olive-950 border-t border-party-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-olive-850 border border-party-border text-party-lavender text-xs font-mono uppercase tracking-wider mb-3">
-              04 · Leadership &amp; Background
+        {/* Swiss Editorial Section Header */}
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-party-lavender mb-3">
+                <span className="w-6 h-[2px] bg-party-lavender" />
+                <span>04 / Leadership &amp; Background</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
+                Experience &amp; Achievements
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
-              Experience &amp; Achievements
-            </h2>
+            <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
+              Pengalaman memimpin tim rekayasa perangkat lunak, mengajar cloud &amp; generative AI, mengelola publikasi organisasi, serta berpartisipasi di hackathon nasional.
+            </p>
           </div>
-          <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-            Pengalaman memimpin tim rekayasa perangkat lunak, mengajar cloud &amp; generative AI, mengelola publikasi organisasi, serta berpartisipasi di hackathon nasional.
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* Experience Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">

@@ -10,6 +10,7 @@ import ExperienceSection from "@/components/experience-section";
 import SkillsSection from "@/components/skills-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import { ScrollProgressBar } from "@/components/scroll-motion";
 
 export default function PortfolioShell() {
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function PortfolioShell() {
 
   return (
     <main className="min-h-screen bg-olive-900 text-party-cream selection:bg-party-lime selection:text-olive-950 font-sans">
+      <ScrollProgressBar />
       <Navbar />
       <Hero />
       <BentoOverview />

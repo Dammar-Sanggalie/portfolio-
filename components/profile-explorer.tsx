@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { Search, Copy, Check, ArrowRight, Layers, Cpu, CheckCircle2, RotateCcw } from "lucide-react";
 import { PORTFOLIO_DATA, ProfileExplorerTopic } from "@/data/portfolio-data";
+import { ParallaxLayer, ScrollReveal } from "@/components/scroll-motion";
 
 interface ProfileExplorerProps {
   onSelectProject?: (projectId: string) => void;
@@ -118,25 +119,37 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
   return (
     <section
       id="explorer"
-      className="scroll-mt-20 py-20 bg-olive-950 border-t border-party-border party-grid-pattern-subtle"
+      className="scroll-mt-20 relative py-20 bg-olive-950 border-t border-party-border overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-olive-850 border border-party-border text-party-lavender text-xs font-mono uppercase tracking-wider mb-3">
-              02 · Interactive Summary
+      {/* Parallax subtle grid plane */}
+      <ParallaxLayer
+        speed={-0.12}
+        className="absolute -top-16 -bottom-16 inset-x-0 pointer-events-none party-grid-pattern-subtle"
+      >
+        <div className="w-full h-full" />
+      </ParallaxLayer>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Swiss Editorial Section Header */}
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-party-lavender mb-3">
+                <span className="w-6 h-[2px] bg-party-lavender" />
+                <span>02 / Interactive Summary</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
+                Profile Explorer
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
-              Profile Explorer
-            </h2>
+            <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
+              Jelajahi profil, peran, dan rekam jejak teknis Dammar Sanggalie berdasarkan bidang yang sedang Anda cari.
+            </p>
           </div>
-          <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-            Jelajahi profil, peran, dan rekam jejak teknis Dammar Sanggalie berdasarkan bidang yang sedang Anda cari.
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* Explorer Container */}
+        <ScrollReveal delay={80}>
         <div className="rounded-3xl bg-olive-900 border-2 border-party-border p-5 sm:p-7 party-shadow-ink-lg space-y-6">
           {/* Focus Selector & Search Controls */}
           <div className="rounded-2xl bg-olive-850 border-2 border-party-border p-5 space-y-4">
@@ -318,6 +331,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

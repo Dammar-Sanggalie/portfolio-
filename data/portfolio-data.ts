@@ -59,9 +59,10 @@ export const PORTFOLIO_DATA = {
     email: "dammarsanggalie@gmail.com",
     linkedin: "https://www.linkedin.com/in/dammar-sanggalie-67a452281/",
     github: "https://github.com/Dammar-Sanggalie",
+    cvUrl: "/CV_Dammar_Sanggalie.pdf",
     stats: [
       { label: "IPK / GPA", value: "3.95", note: "Semester 5 · UNESA", accent: "lime" as const },
-      { label: "Training Reach", value: "100s", note: "AWS Cloud & GenAI", accent: "lavender" as const },
+      { label: "Training Reach", value: "1000s", note: "AWS Cloud & GenAI", accent: "lavender" as const },
       { label: "Projects Built", value: "8", note: "Backend, Mobile & ML", accent: "cream" as const },
       { label: "Hackathon", value: "Semifinalist", note: "STACK 2026 · ITB", accent: "sky" as const },
     ],

@@ -2,6 +2,7 @@
 
 import { Code2, Smartphone, Server, Database, Wrench, Users } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { ScrollReveal } from "@/components/scroll-motion";
 
 export default function SkillsSection() {
   const { skillCategories } = PORTFOLIO_DATA;
@@ -34,20 +35,23 @@ export default function SkillsSection() {
   return (
     <section id="stack" className="scroll-mt-20 py-20 bg-olive-900 border-t border-party-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-olive-850 border border-party-border text-party-cream text-xs font-mono uppercase tracking-wider mb-3">
-              05 · Technical Arsenal
+        {/* Swiss Editorial Section Header */}
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-party-cream/85 mb-3">
+                <span className="w-6 h-[2px] bg-party-cream" />
+                <span>05 / Technical Arsenal</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
+                Technologies I Work With
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
-              Technologies I Work With
-            </h2>
+            <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
+              Bahasa pemrograman, framework, database, layanan cloud, dan tools yang digunakan dalam pengembangan proyek maupun pelatihan.
+            </p>
           </div>
-          <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-            Bahasa pemrograman, framework, database, layanan cloud, dan tools yang digunakan dalam pengembangan proyek maupun pelatihan.
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* Skill Category Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

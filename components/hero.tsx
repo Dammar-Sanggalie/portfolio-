@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, Terminal, Mail, Award, CheckCircle2, Layers, GraduationCap, MapPin } from "lucide-react";
+import { ArrowDownRight, Terminal, Mail, Award, CheckCircle2, Layers, GraduationCap, MapPin, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { ParallaxLayer } from "@/components/scroll-motion";
 
 type WidgetTab = "profile" | "academic" | "focus";
 
@@ -20,22 +21,33 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 party-grid-pattern">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Tagline Pill */}
-        <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive-850 border border-party-border mb-7">
-          <span className="w-2 h-2 rounded-full bg-party-lime" />
-          <span className="text-xs font-mono font-medium text-party-cream/90 uppercase tracking-wider">
-            {profile.location} · {education.institution}
-          </span>
-          <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-party-lime text-olive-950 font-mono font-bold">
-            IPK 3,95
+    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+      {/* Parallax Background Plane: Architectural Dot Grid & Swiss Frame Accents */}
+      <ParallaxLayer
+        speed={-0.18}
+        className="absolute -top-24 -bottom-24 inset-x-0 pointer-events-none"
+      >
+        <div className="w-full h-full party-grid-pattern" />
+        {/* Crisp geometric Swiss framing lines (non-glowing) */}
+        <div className="hidden lg:block absolute top-28 right-12 w-32 h-32 border-t-2 border-r-2 border-party-border/60 rounded-tr-3xl" />
+        <div className="hidden lg:block absolute bottom-24 left-12 w-24 h-24 border-b-2 border-l-2 border-party-lime/25 rounded-bl-3xl" />
+      </ParallaxLayer>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Swiss Editorial Metadata Bar (Replaces AI-slop rounded pill) */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pb-4 mb-8 border-b border-party-border text-xs font-mono tracking-wider uppercase text-party-cream/75">
+          <span className="text-party-lime font-bold">{profile.location}</span>
+          <span className="text-party-border-light">/</span>
+          <span>{education.institution}</span>
+          <span className="text-party-border-light">/</span>
+          <span className="text-party-lavender font-semibold">
+            {education.major} · IPK 3,95
           </span>
         </div>
 
-        {/* Editorial Headline & Modular Profile Widget */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-          <div className="lg:col-span-7 space-y-5">
+        {/* Multi-Plane Parallax Grid: Headline + Profile Overview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-14">
+          <ParallaxLayer speed={0.04} desktopOnly className="lg:col-span-7 space-y-5">
             <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-black tracking-tight text-party-cream leading-[1.06]">
               Hi, I&apos;m{" "}
               <span className="inline-block bg-party-lime text-olive-950 px-3.5 py-1 rounded-2xl border-2 border-olive-950 party-shadow-ink mt-1">
@@ -74,6 +86,16 @@ export default function Hero() {
                 Profile Explorer
               </Link>
 
+              <a
+                href={profile.cvUrl}
+                download="CV_Dammar_Sanggalie.pdf"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-party-cream text-olive-950 font-bold text-sm tracking-wide uppercase border-2 border-olive-950 party-shadow-ink hover:bg-party-cream-dark transition-all active:translate-x-0.5 active:translate-y-0.5"
+                aria-label="Download CV Dammar Sanggalie (PDF)"
+              >
+                <Download className="w-4 h-4" />
+                Download CV
+              </a>
+
               <div className="flex items-center gap-2">
                 <a
                   href={profile.github}
@@ -104,12 +126,12 @@ export default function Hero() {
                 </a>
               </div>
             </div>
-          </div>
+          </ParallaxLayer>
 
-          {/* Right Column: Interactive PartyRock-Style Profile Widget */}
-          <div className="lg:col-span-5">
+          {/* Right Column: Interactive Profile Card on Counter-Parallax Plane */}
+          <ParallaxLayer speed={-0.08} desktopOnly className="lg:col-span-5">
             <div className="rounded-3xl bg-party-card border-2 border-party-border party-shadow-ink-lg overflow-hidden">
-              {/* Widget Top Bar (Authentic PartyRock Card Header) */}
+              {/* Top Bar */}
               <div className="px-5 py-3.5 bg-olive-850 border-b border-party-border flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-md bg-party-lime text-olive-950 text-[11px] font-mono font-bold uppercase">
@@ -125,8 +147,9 @@ export default function Hero() {
                   {(["profile", "academic", "focus"] as WidgetTab[]).map((tab) => (
                     <button
                       key={tab}
+                      type="button"
                       onClick={() => setActiveTab(tab)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold capitalize transition-colors ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold capitalize transition-colors cursor-pointer ${
                         activeTab === tab
                           ? "bg-party-cream text-olive-950"
                           : "text-party-cream/70 hover:text-party-cream"
@@ -138,9 +161,8 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Widget Content */}
+              {/* Content */}
               <div className="p-6">
-                {/* Identity Row */}
                 <div className="flex items-center gap-4 pb-5 mb-5 border-b border-party-border">
                   <div className="w-14 h-14 rounded-2xl bg-party-lavender text-olive-950 flex items-center justify-center font-black text-xl border-2 border-olive-950 party-shadow-ink shrink-0">
                     DS
@@ -156,7 +178,6 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Tab Views */}
                 {activeTab === "profile" && (
                   <div className="space-y-2.5 text-xs">
                     <div className="flex items-center gap-3 bg-olive-850 p-3 rounded-2xl border border-party-border">
@@ -228,29 +249,33 @@ export default function Hero() {
                   </div>
                 )}
 
-                {/* Widget Footer */}
                 <div className="mt-5 pt-3.5 border-t border-party-border flex items-center justify-between text-[11px] font-mono">
                   <span className="text-party-cream/60">AVAILABILITY</span>
                   <span className="text-party-lime font-bold">OPEN FOR INTERNSHIP</span>
                 </div>
               </div>
             </div>
-          </div>
+          </ParallaxLayer>
         </div>
 
-        {/* 4 Color-Blocked Stats Bento Row */}
+        {/* 4 Color-Blocked Stats Bento Row with Alternating Parallax Drift */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
-          {profile.stats.map((stat) => (
-            <div
+          {profile.stats.map((stat, idx) => (
+            <ParallaxLayer
               key={stat.label}
-              className={`p-5 rounded-3xl border-2 party-shadow-ink transition-transform duration-200 hover:-translate-y-1 ${statCardStyles[stat.accent]}`}
+              speed={idx % 2 === 0 ? -0.04 : 0.04}
+              desktopOnly
             >
-              <div className="text-3xl sm:text-4xl font-black tracking-tight">
-                {stat.value}
+              <div
+                className={`h-full p-5 rounded-3xl border-2 party-shadow-ink transition-transform duration-200 hover:-translate-y-1 ${statCardStyles[stat.accent]}`}
+              >
+                <div className="text-3xl sm:text-4xl font-black tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-sm font-bold mt-1">{stat.label}</div>
+                <div className="text-xs font-mono opacity-75 mt-0.5">{stat.note}</div>
               </div>
-              <div className="text-sm font-bold mt-1">{stat.label}</div>
-              <div className="text-xs font-mono opacity-75 mt-0.5">{stat.note}</div>
-            </div>
+            </ParallaxLayer>
           ))}
         </div>
       </div>

@@ -5,6 +5,7 @@ import { Mail, MapPin, Send, CheckCircle2, MessageSquare, Copy, Check } from "lu
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 import { submitContactMessage } from "@/lib/supabase";
+import { ScrollReveal } from "@/components/scroll-motion";
 
 export default function ContactSection() {
   const { profile } = PORTFOLIO_DATA;
@@ -58,20 +59,23 @@ export default function ContactSection() {
   return (
     <section id="contact" className="scroll-mt-20 py-20 bg-olive-950 border-t border-party-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-olive-850 border border-party-border text-party-lime text-xs font-mono uppercase tracking-wider mb-3">
-              06 · Let&apos;s Connect
+        {/* Swiss Editorial Section Header */}
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-party-lime mb-3">
+                <span className="w-6 h-[2px] bg-party-lime" />
+                <span>06 / Let&apos;s Connect</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
+                Let&apos;s Work Together
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-party-cream tracking-tight">
-              Let&apos;s Work Together
-            </h2>
+            <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
+              Terbuka untuk peluang Full-Stack / Backend Developer Internship, proyek pengembangan aplikasi web &amp; mobile, serta kolaborasi pelatihan teknologi.
+            </p>
           </div>
-          <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-            Terbuka untuk peluang Full-Stack / Backend Developer Internship, proyek pengembangan aplikasi web &amp; mobile, serta kolaborasi pelatihan teknologi.
-          </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Email & Social Profiles (5 cols) */}
