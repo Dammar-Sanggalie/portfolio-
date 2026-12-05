@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail, MapPin, Send, CheckCircle2, MessageSquare, Copy, Check } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
-import { submitContactMessage } from "@/lib/supabase";
+import { submitContactMessage, notifyContactByEmail } from "@/lib/supabase";
 import { ScrollReveal } from "@/components/scroll-motion";
 
 export default function ContactSection() {
@@ -35,6 +35,7 @@ export default function ContactSection() {
     try {
       const res = await submitContactMessage(formData);
       if (res.success) {
+        await notifyContactByEmail(formData);
         setSubmitted(true);
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
@@ -56,6 +57,16 @@ export default function ContactSection() {
     }
   };
 
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      formData.subject || "Pesan dari Website Portofolio"
+    );
+    const body = encodeURIComponent(
+      `Nama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
+
   return (
     <section id="contact" className="scroll-mt-20 py-20 bg-olive-950 border-t border-party-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,7 +83,7 @@ export default function ContactSection() {
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Terbuka untuk peluang Full-Stack / Backend Developer Internship, proyek pengembangan aplikasi web &amp; mobile, serta kolaborasi pelatihan teknologi.
+              Terbuka untuk diskusi teknis, kolaborasi proyek pengembangan aplikasi web &amp; mobile, serta pelatihan teknologi.
             </p>
           </div>
         </ScrollReveal>
@@ -90,7 +101,7 @@ export default function ContactSection() {
               </div>
               <h3 className="text-xl font-black mb-1 truncate">{profile.email}</h3>
               <p className="text-xs text-olive-950/80 mb-5 font-medium">
-                Kirim pesan untuk tawaran magang, diskusi teknis, atau undangan pelatihan.
+                Kirim pesan untuk kolaborasi proyek, diskusi teknis, atau undangan pelatihan.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <a
@@ -208,17 +219,32 @@ export default function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {errorMsg && (
-                    <div className="p-3.5 rounded-xl bg-party-coral/15 border border-party-coral/40 text-party-coral text-xs font-mono">
-                      {errorMsg}
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-party-coral/15 border border-party-coral/40 text-party-coral text-xs font-mono space-y-2.5"
+                    >
+                      <p>{errorMsg}</p>
+                      <a
+                        href={buildMailtoHref()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-party-coral/20 border border-party-coral/50 hover:bg-party-coral/30 transition-colors font-bold uppercase tracking-wide"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        Kirim via Aplikasi Email
+                      </a>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
+                      >
                         Nama Lengkap *
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
                         required
                         value={formData.name}
@@ -231,10 +257,15 @@ export default function ContactSection() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
+                      >
                         Alamat Email *
                       </label>
                       <input
+                        id="contact-email"
+                        name="email"
                         type="email"
                         required
                         value={formData.email}
@@ -248,25 +279,35 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase">
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
+                    >
                       Subjek / Topik
                     </label>
                     <input
+                      id="contact-subject"
+                      name="subject"
                       type="text"
                       value={formData.subject}
                       onChange={(e) =>
                         setFormData({ ...formData, subject: e.target.value })
                       }
-                      placeholder="Contoh: Tawaran Internship / Kolaborasi Proyek"
+                      placeholder="Contoh: Kolaborasi Proyek / Pelatihan"
                       className="w-full px-4 py-3 rounded-2xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm focus:outline-none focus:border-party-lime transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
+                    >
                       Pesan Anda *
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       required
                       rows={5}
                       value={formData.message}

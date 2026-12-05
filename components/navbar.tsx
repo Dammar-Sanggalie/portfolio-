@@ -38,19 +38,14 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 group"
+          className="flex flex-col group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-party-lime text-olive-950 font-black flex items-center justify-center text-sm tracking-tighter border-2 border-olive-950 party-shadow-ink group-hover:-translate-y-0.5 transition-transform">
-            DS
-          </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-party-cream text-base sm:text-lg leading-tight tracking-tight">
-              {PORTFOLIO_DATA.profile.fullName}
-            </span>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-party-lavender">
-              Full-Stack · Mobile
-            </span>
-          </div>
+          <span className="font-extrabold text-party-cream text-base sm:text-lg leading-tight tracking-tight">
+            {PORTFOLIO_DATA.profile.fullName}
+          </span>
+          <span className="text-[11px] font-mono uppercase tracking-wider text-party-lavender">
+            Full-Stack · Mobile
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}

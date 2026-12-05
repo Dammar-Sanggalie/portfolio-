@@ -1,13 +1,25 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+const supabaseAnonKey = (
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  ""
+).trim();
+
+const isPlaceholder = (value: string) =>
+  value.includes("YOUR-PROJECT") ||
+  value.includes("YOUR-ANON") ||
+  value.includes("your-project") ||
+  value.includes("your-anon");
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&
     supabaseAnonKey &&
     supabaseUrl.startsWith("https://") &&
-    supabaseAnonKey !== "your-anon-key"
+    supabaseUrl.includes(".supabase.co") &&
+    !isPlaceholder(supabaseUrl) &&
+    !isPlaceholder(supabaseAnonKey)
 );
 
 // Graceful fallback client: works without crashing even if env vars are not set
@@ -22,55 +34,72 @@ export interface ContactMessagePayload {
   message: string;
 }
 
-export async function submitContactMessage(payload: ContactMessagePayload) {
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from("contact_messages")
-        .insert([
-          {
-            name: payload.name,
-            email: payload.email,
-            subject: payload.subject || "General Inquiry",
-            message: payload.message,
-            created_at: new Date().toISOString(),
-          },
-        ])
-        .select();
+export type ContactErrorCode = "NOT_CONFIGURED" | "DB_ERROR" | "NETWORK_ERROR";
 
-      if (error) {
-        console.warn("Supabase insert error:", error.message);
-        return { success: false, error: error.message };
-      }
-      return { success: true, data };
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Unknown error";
-      console.warn("Supabase network error:", message);
-      return { success: false, error: message };
-    }
+export type ContactSubmitResult =
+  | { success: true }
+  | { success: false; error: string; code: ContactErrorCode };
+
+export async function submitContactMessage(
+  payload: ContactMessagePayload
+): Promise<ContactSubmitResult> {
+  if (!supabase) {
+    return {
+      success: false,
+      code: "NOT_CONFIGURED",
+      error:
+        'Form belum terhubung ke database. Gunakan tombol "Kirim via Aplikasi Email" di bawah agar pesan Anda tidak hilang.',
+    };
   }
 
-  // Local fallback simulation (works offline / demo)
-  if (typeof window !== "undefined") {
-    try {
-      const existing = JSON.parse(
-        localStorage.getItem("dammar_contact_messages") || "[]"
-      );
-      existing.push({
-        ...payload,
-        id: "local_" + Date.now(),
-        created_at: new Date().toISOString(),
-      });
-      localStorage.setItem(
-        "dammar_contact_messages",
-        JSON.stringify(existing)
-      );
-    } catch {
-      // Ignore storage errors
-    }
-  }
+  try {
+    // Tanpa .select(): policy RLS hanya mengizinkan INSERT untuk anon,
+    // sehingga pengembalian baris (RETURNING) akan ditolak.
+    const { error } = await supabase.from("contact_messages").insert([
+      {
+        name: payload.name,
+        email: payload.email,
+        subject: payload.subject || "General Inquiry",
+        message: payload.message,
+      },
+    ]);
 
-  return { success: true, isLocalFallback: true };
+    if (error) {
+      console.warn("Supabase insert error:", error.message);
+      return { success: false, code: "DB_ERROR", error: error.message };
+    }
+
+    return { success: true };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    console.warn("Supabase network error:", message);
+    return { success: false, code: "NETWORK_ERROR", error: message };
+  }
+}
+
+export async function notifyContactByEmail(
+  payload: ContactMessagePayload
+): Promise<boolean> {
+  try {
+    const response = await fetch("/api/notify-contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      console.warn(
+        "[contact] Notifikasi email tidak terkirim:",
+        response.status
+      );
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.warn("[contact] Notifikasi email gagal:", error);
+    return false;
+  }
 }
 
 export async function toggleProjectLike(projectId: string): Promise<number> {

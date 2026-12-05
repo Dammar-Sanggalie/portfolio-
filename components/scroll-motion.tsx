@@ -86,7 +86,7 @@ export function ParallaxLayer({
       const viewportCenter = window.innerHeight / 2;
       const elCenter = rect.top + rect.height / 2;
       const distanceFromCenter = elCenter - viewportCenter;
-      const offset = Math.max(-90, Math.min(90, distanceFromCenter * speed));
+      const offset = Math.max(-130, Math.min(130, distanceFromCenter * speed));
 
       el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
     };
