@@ -111,9 +111,6 @@ export default function Hero() {
                   <a
                     href="/CV_Dammar_Sanggalie_EN.pdf"
                     download="CV_Dammar_Sanggalie_EN.pdf"
-                    onClick={(event) =>
-                      event.currentTarget.closest("details")?.removeAttribute("open")
-                    }
                     className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-party-cream transition-colors hover:bg-olive-750 hover:text-party-lime"
                   >
                     <span>English</span>
@@ -124,9 +121,6 @@ export default function Hero() {
                   <a
                     href="/CV_Dammar_Sanggalie_ID.pdf"
                     download="CV_Dammar_Sanggalie_ID.pdf"
-                    onClick={(event) =>
-                      event.currentTarget.closest("details")?.removeAttribute("open")
-                    }
                     className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-party-cream transition-colors hover:bg-olive-750 hover:text-party-lime"
                   >
                     <span>Bahasa Indonesia</span>
