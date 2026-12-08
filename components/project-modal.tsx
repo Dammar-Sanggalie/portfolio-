@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Heart, ExternalLink, CheckCircle2, Terminal, Server } from "lucide-react";
+import { X, Heart, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { Project } from "@/data/portfolio-data";
 import { toggleProjectLike } from "@/lib/supabase";
@@ -46,13 +46,6 @@ function ProjectModalContent({
     setLikeState({ likes: newCount, hasLiked: true });
   };
 
-  const statusColors = {
-    lime: "bg-party-lime text-olive-950",
-    lavender: "bg-party-lavender text-olive-950",
-    cream: "bg-party-cream text-olive-950",
-    sky: "bg-party-sky text-olive-950",
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-olive-950/85 backdrop-blur-sm">
       {/* Backdrop */}
@@ -64,19 +57,12 @@ function ProjectModalContent({
         <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-party-border">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2.5">
-              <span
-                className={`text-[11px] font-mono font-bold uppercase px-3 py-1 rounded-full ${
-                  statusColors[project.statusColor]
-                }`}
-              >
-                {project.status}
-              </span>
-              <span className="text-xs font-mono text-party-cream/65">
+              <span className="text-xs font-mono uppercase tracking-wider text-party-cream/60">
                 {project.category}
               </span>
               {project.metricsOrScope && (
-                <span className="text-xs font-mono text-party-lavender bg-olive-850 px-2.5 py-0.5 rounded-full border border-party-border">
-                  {project.metricsOrScope}
+                <span className="text-xs font-mono text-party-cream/45">
+                  · {project.metricsOrScope}
                 </span>
               )}
             </div>
@@ -102,7 +88,7 @@ function ProjectModalContent({
           {/* Overview */}
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-party-cream/60 mb-2">
-              Deskripsi Proyek
+              Project Overview
             </h4>
             <p className="text-sm sm:text-base text-party-cream/85 leading-relaxed font-sans">
               {project.fullDescription}
@@ -111,9 +97,8 @@ function ProjectModalContent({
 
           {/* Tech Stack Pills */}
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-party-cream/60 mb-2.5 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-party-lime" />
-              Teknologi &amp; Tools
+            <h4 className="text-xs font-mono uppercase tracking-wider text-party-cream/60 mb-2.5">
+              Technologies &amp; Tools
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
@@ -129,10 +114,9 @@ function ProjectModalContent({
 
           {/* Key Features */}
           {project.keyFeatures.length > 0 && (
-            <div className="p-5 rounded-2xl bg-olive-900 border border-party-border">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-party-lime mb-3 flex items-center gap-1.5 font-bold">
-                <CheckCircle2 className="w-4 h-4 text-party-lime" />
-                Fitur Utama &amp; Implementasi
+            <div className="pt-5 border-t border-party-border">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-party-lime mb-3 font-bold">
+                Key Features &amp; Implementation
               </h4>
               <ul className="space-y-2">
                 {project.keyFeatures.map((feat, idx) => (
@@ -147,10 +131,9 @@ function ProjectModalContent({
 
           {/* Technical Highlights */}
           {project.technicalHighlights.length > 0 && (
-            <div className="p-5 rounded-2xl bg-olive-900 border border-party-border">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-party-lavender mb-3 flex items-center gap-1.5 font-bold">
-                <Server className="w-4 h-4 text-party-lavender" />
-                Sorotan Teknis &amp; Arsitektur
+            <div className="pt-5 border-t border-party-border">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-party-lavender mb-3 font-bold">
+                Technical &amp; Architectural Highlights
               </h4>
               <ul className="space-y-2">
                 {project.technicalHighlights.map((hl, idx) => (

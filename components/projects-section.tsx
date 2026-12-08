@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ArrowUpRight, Filter } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Filter } from "lucide-react";
 import { PORTFOLIO_DATA, Project } from "@/data/portfolio-data";
 import ProjectModal from "./project-modal";
 import { ScrollReveal } from "@/components/scroll-motion";
@@ -19,6 +19,7 @@ export default function ProjectsSection({
 }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const cardRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const categories = [
@@ -28,6 +29,8 @@ export default function ProjectsSection({
     "Management",
     "Web",
     "Machine Learning",
+    "IoT",
+    "Publication",
   ];
 
   // When a project is highlighted from Profile Explorer, always show "All" so the target card is visible
@@ -37,6 +40,14 @@ export default function ProjectsSection({
     effectiveCategory === "All"
       ? PORTFOLIO_DATA.projects
       : PORTFOLIO_DATA.projects.filter((p) => p.category === effectiveCategory);
+
+  // Tampilkan hanya 6 proyek unggulan di awal sampai pengunjung menekan "View all"
+  // (atau saat memilih kategori spesifik / highlight dari Profile Explorer)
+  const effectiveShowAll = showAll || effectiveCategory !== "All" || Boolean(highlightedProjectId);
+  const visibleProjects = effectiveShowAll
+    ? filteredProjects
+    : filteredProjects.filter((p) => p.featured);
+  const hiddenCount = filteredProjects.length - visibleProjects.length;
 
   useEffect(() => {
     if (!highlightedProjectId || !highlightTick) return;
@@ -64,6 +75,7 @@ export default function ProjectsSection({
   const handleFilterClick = (cat: string) => {
     onClearHighlight?.();
     setActiveCategory(cat);
+    setShowAll(false);
   };
 
   const handleCardClick = (project: Project) => {
@@ -75,25 +87,21 @@ export default function ProjectsSection({
     lime: {
       hoverCard: "hover:border-party-lime",
       activeCard: "border-party-lime -translate-y-1.5 party-shadow-ink-lg",
-      badge: "bg-party-lime text-olive-950",
       strip: "bg-party-lime",
     },
     lavender: {
       hoverCard: "hover:border-party-lavender",
       activeCard: "border-party-lavender -translate-y-1.5 party-shadow-ink-lg",
-      badge: "bg-party-lavender text-olive-950",
       strip: "bg-party-lavender",
     },
     cream: {
       hoverCard: "hover:border-party-cream",
       activeCard: "border-party-cream -translate-y-1.5 party-shadow-ink-lg",
-      badge: "bg-party-cream text-olive-950",
       strip: "bg-party-cream",
     },
     sky: {
       hoverCard: "hover:border-party-sky",
       activeCard: "border-party-sky -translate-y-1.5 party-shadow-ink-lg",
-      badge: "bg-party-sky text-olive-950",
       strip: "bg-party-sky",
     },
   };
@@ -117,7 +125,7 @@ export default function ProjectsSection({
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Dari backend Spring Boot terintegrasi Midtrans, aplikasi mobile Flutter, hingga koordinasi tim di Diginesa. Klik kartu untuk melihat detail arsitektur.
+              Backend systems, mobile apps, IoT projects, data research, and academic publications. Click any card for technical details.
             </p>
           </div>
         </ScrollReveal>
@@ -151,7 +159,7 @@ export default function ProjectsSection({
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => {
+          {visibleProjects.map((project) => {
             const style = accentStyles[project.accentColor] || accentStyles.lime;
             const isHighlighted = highlightedProjectId === project.id;
 
@@ -176,13 +184,11 @@ export default function ProjectsSection({
                   <div className="p-6 pb-0">
                     {/* Card Header */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span
-                        className={`text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full ${style.badge}`}
-                      >
-                        {project.status}
-                      </span>
                       <span className="text-xs font-mono text-party-cream/60">
                         {project.category}
+                      </span>
+                      <span className="text-[11px] font-mono text-party-cream/45">
+                        {project.metricsOrScope}
                       </span>
                     </div>
 
@@ -234,7 +240,7 @@ export default function ProjectsSection({
                     }`}
                   >
                     <span className="font-semibold">
-                      {project.metricsOrScope || "Project Specs"}
+                      {project.technologies.length} Technologies
                     </span>
                     <span className="flex items-center gap-1 font-bold">
                       Detail
@@ -252,6 +258,33 @@ export default function ProjectsSection({
             );
           })}
         </div>
+
+        {effectiveCategory === "All" && !highlightedProjectId && filteredProjects.length > 0 && (
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 font-bold text-sm tracking-wide uppercase transition-all active:translate-x-0.5 active:translate-y-0.5 cursor-pointer ${
+                showAll
+                  ? "bg-olive-850 text-party-cream border-party-border hover:border-party-cream/40"
+                  : "bg-party-cream text-olive-950 border-olive-950 party-shadow-ink hover:bg-party-cream-dark"
+              }`}
+            >
+              {showAll ? "Show less" : "View all projects"}
+              <ArrowDown
+                className={`w-4 h-4 transition-transform duration-300 ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {!showAll && hiddenCount > 0 && (
+              <span className="text-[11px] font-mono uppercase tracking-wider text-party-cream/45">
+                +{hiddenCount} more projects
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Detail Modal */}
