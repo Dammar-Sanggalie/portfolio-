@@ -210,7 +210,7 @@ export default function Hero() {
                       },
                       {
                         label: "Project Manager",
-                        value: "Kost Finder (Diginesa)",
+                        value: "Diginesa",
                       },
                       {
                         label: "Core Stack",
