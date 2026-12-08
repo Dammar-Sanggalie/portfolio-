@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ChevronDown, Mail, Layers, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
@@ -12,6 +12,18 @@ type WidgetTab = "profile" | "academic" | "focus";
 export default function Hero() {
   const { profile, education } = PORTFOLIO_DATA;
   const [activeTab, setActiveTab] = useState<WidgetTab>("profile");
+  const cvMenuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!(event.target instanceof Node) || !cvMenuRef.current?.contains(event.target)) {
+        cvMenuRef.current?.removeAttribute("open");
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, []);
 
   const statCardStyles = {
     lime: "bg-party-lime text-olive-950 border-olive-950",
@@ -82,7 +94,7 @@ export default function Hero() {
                 Profile Explorer
               </Link>
 
-              <details className="group relative">
+              <details ref={cvMenuRef} className="group relative">
                 <summary
                   aria-label="Choose a CV language to download"
                   className="inline-flex cursor-pointer list-none items-center gap-2 rounded-2xl border-2 border-olive-950 bg-party-cream px-6 py-3 text-sm font-bold uppercase tracking-wide text-olive-950 party-shadow-ink transition-all hover:bg-party-cream-dark active:translate-x-0.5 active:translate-y-0.5"
@@ -214,7 +226,7 @@ export default function Hero() {
                       },
                       {
                         label: "Core Stack",
-                        value: "Spring Boot · Flutter · Supabase",
+                        value: "Spring Boot · Flutter",
                       },
                     ].map((row) => (
                       <div
@@ -295,9 +307,17 @@ export default function Hero() {
               desktopOnly
             >
               <div
-                className={`h-full p-5 rounded-3xl border-2 party-shadow-ink transition-transform duration-200 hover:-translate-y-1 ${statCardStyles[stat.accent]}`}
+                className={`@container h-full ${
+                  stat.value.length > 8 ? "p-3 sm:p-5" : "p-5"
+                } rounded-3xl border-2 party-shadow-ink transition-transform duration-200 hover:-translate-y-1 ${statCardStyles[stat.accent]}`}
               >
-                <div className="text-3xl sm:text-4xl font-black tracking-tight">
+                <div
+                  className={`font-black tracking-tight ${
+                    stat.value.length > 8
+                      ? "text-[clamp(1.125rem,13cqw,2.25rem)] leading-tight break-words"
+                      : "text-3xl sm:text-4xl"
+                  }`}
+                >
                   {stat.value}
                 </div>
                 <div className="text-sm font-bold mt-1">{stat.label}</div>
