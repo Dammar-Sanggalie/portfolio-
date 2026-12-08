@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dammar Sanggalie | Full-Stack & Mobile Developer",
     description:
-      "Full-Stack Developer | Web & Mobile Development | Backend Engineering | Cloud Computing. Informatics Student at Universitas Negeri Surabaya (IPK 3.95).",
+      "Full-Stack Developer | Web & Mobile Development | Backend Engineering | Cloud Computing. Informatics Engineering at Universitas Negeri Surabaya (GPA 3.95).",
     url: "https://dammarsanggalie.dev",
     siteName: "Dammar Sanggalie Portfolio",
     locale: "id_ID",

@@ -25,7 +25,7 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      setErrorMsg("Mohon lengkapi nama, email, dan pesan Anda.");
+      setErrorMsg("Please fill in your name, email, and message.");
       return;
     }
 
@@ -39,11 +39,11 @@ export default function ContactSection() {
         setSubmitted(true);
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        setErrorMsg("Gagal mengirim pesan: " + (res.error || "Silakan coba lagi."));
+        setErrorMsg("Failed to send message: " + (res.error || "Please try again."));
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Terjadi kesalahan.";
-      setErrorMsg("Terjadi kendala: " + message);
+      const message = err instanceof Error ? err.message : "An unexpected error occurred.";
+      setErrorMsg("Something went wrong: " + message);
     } finally {
       setIsSubmitting(false);
     }
@@ -59,10 +59,10 @@ export default function ContactSection() {
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
-      formData.subject || "Pesan dari Website Portofolio"
+      formData.subject || "Message from Portfolio Website"
     );
     const body = encodeURIComponent(
-      `Nama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
     return `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };
@@ -83,7 +83,7 @@ export default function ContactSection() {
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Terbuka untuk diskusi teknis, kolaborasi proyek pengembangan aplikasi web &amp; mobile, serta pelatihan teknologi.
+              Open to technical discussions, web and mobile engineering collaborations, and cloud training invitations.
             </p>
           </div>
         </ScrollReveal>
@@ -101,14 +101,14 @@ export default function ContactSection() {
               </div>
               <h3 className="text-xl font-black mb-1 truncate">{profile.email}</h3>
               <p className="text-xs text-olive-950/80 mb-5 font-medium">
-                Kirim pesan untuk kolaborasi proyek, diskusi teknis, atau undangan pelatihan.
+                Reach out for project collaborations, technical discussions, or training inquiries.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${profile.email}`}
                   className="px-4 py-2 rounded-xl bg-olive-950 text-party-lime font-bold text-xs uppercase tracking-wide hover:bg-olive-900 transition-colors"
                 >
-                  Kirim Email
+                  Send Email
                 </a>
                 <button
                   type="button"
@@ -118,12 +118,12 @@ export default function ContactSection() {
                   {copiedEmail ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>Tersalin</span>
+                      <span>Copied</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Salin Email</span>
+                      <span>Copy Email</span>
                     </>
                   )}
                 </button>
@@ -133,7 +133,7 @@ export default function ContactSection() {
             {/* Social & Location Card */}
             <div className="p-6 rounded-3xl bg-party-card border-2 border-party-border party-shadow-ink space-y-3.5">
               <h4 className="text-xs font-mono uppercase tracking-wider text-party-lavender font-bold pb-1">
-                Profil &amp; Lokasi
+                Profiles &amp; Location
               </h4>
 
               {/* LinkedIn */}
@@ -177,7 +177,7 @@ export default function ContactSection() {
               {/* Location */}
               <div className="p-3.5 rounded-2xl bg-olive-850 border border-party-border flex items-center gap-3 text-xs font-mono text-party-cream/80">
                 <MapPin className="w-4 h-4 text-party-cream shrink-0" />
-                <span>Surabaya, Jawa Timur, Indonesia</span>
+                <span>Surabaya, East Java, Indonesia</span>
               </div>
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function ContactSection() {
                 <div className="flex items-center gap-2.5">
                   <MessageSquare className="w-5 h-5 text-party-lime" />
                   <h3 className="text-xl font-extrabold text-party-cream">
-                    Kirim Pesan Langsung
+                    Send a Direct Message
                   </h3>
                 </div>
                 <span className="text-[11px] font-mono text-party-cream/65 px-2.5 py-1 rounded-lg bg-olive-850 border border-party-border">
@@ -203,17 +203,17 @@ export default function ContactSection() {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h4 className="text-2xl font-black text-party-cream">
-                    Pesan Berhasil Terkirim
+                    Message Sent
                   </h4>
                   <p className="text-sm text-party-cream/75 max-w-md mx-auto">
-                    Terima kasih telah menghubungi. Pesan Anda sudah tersimpan dan akan segera ditinjau oleh Dammar Sanggalie.
+                    Thank you for reaching out. Your message has been received and will be reviewed shortly by Dammar Sanggalie.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="px-6 py-2.5 rounded-2xl bg-olive-850 text-party-lime border border-party-border text-xs font-mono font-bold hover:border-party-lime transition-colors"
                   >
-                    Kirim Pesan Lainnya
+                    Send Another Message
                   </button>
                 </div>
               ) : (
@@ -229,7 +229,7 @@ export default function ContactSection() {
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-party-coral/20 border border-party-coral/50 hover:bg-party-coral/30 transition-colors font-bold uppercase tracking-wide"
                       >
                         <Mail className="w-3.5 h-3.5" />
-                        Kirim via Aplikasi Email
+                        Send via Email Client
                       </a>
                     </div>
                   )}
@@ -240,7 +240,7 @@ export default function ContactSection() {
                         htmlFor="contact-name"
                         className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
                       >
-                        Nama Lengkap *
+                        Full Name *
                       </label>
                       <input
                         id="contact-name"
@@ -251,7 +251,7 @@ export default function ContactSection() {
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        placeholder="Nama Anda"
+                        placeholder="Your name"
                         className="w-full px-4 py-3 rounded-2xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm focus:outline-none focus:border-party-lime transition-colors"
                       />
                     </div>
@@ -261,7 +261,7 @@ export default function ContactSection() {
                         htmlFor="contact-email"
                         className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
                       >
-                        Alamat Email *
+                        Email Address *
                       </label>
                       <input
                         id="contact-email"
@@ -272,7 +272,7 @@ export default function ContactSection() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        placeholder="nama@perusahaan.com"
+                        placeholder="name@company.com"
                         className="w-full px-4 py-3 rounded-2xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm focus:outline-none focus:border-party-lime transition-colors"
                       />
                     </div>
@@ -283,7 +283,7 @@ export default function ContactSection() {
                       htmlFor="contact-subject"
                       className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
                     >
-                      Subjek / Topik
+                      Subject / Topic
                     </label>
                     <input
                       id="contact-subject"
@@ -293,7 +293,7 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, subject: e.target.value })
                       }
-                      placeholder="Contoh: Kolaborasi Proyek / Pelatihan"
+                      placeholder="e.g. Project Collaboration / Training Inquiry"
                       className="w-full px-4 py-3 rounded-2xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm focus:outline-none focus:border-party-lime transition-colors"
                     />
                   </div>
@@ -303,7 +303,7 @@ export default function ContactSection() {
                       htmlFor="contact-message"
                       className="block text-xs font-mono font-semibold text-party-cream/75 mb-1.5 uppercase"
                     >
-                      Pesan Anda *
+                      Message *
                     </label>
                     <textarea
                       id="contact-message"
@@ -314,7 +314,7 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Tuliskan detail pesan, kebutuhan proyek, atau jadwal diskusi..."
+                      placeholder="Write your message, project details, or discussion schedule..."
                       className="w-full px-4 py-3 rounded-2xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm focus:outline-none focus:border-party-lime transition-colors resize-none"
                     />
                   </div>
@@ -325,10 +325,10 @@ export default function ContactSection() {
                     className="w-full py-4 rounded-2xl bg-party-lime text-olive-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-olive-950 party-shadow-ink hover:bg-party-lime-muted active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <span>Mengirim Pesan...</span>
+                      <span>Sending Message...</span>
                     ) : (
                       <>
-                        <span>Kirim Pesan</span>
+                        <span>Send Message</span>
                         <Send className="w-4 h-4" />
                       </>
                     )}

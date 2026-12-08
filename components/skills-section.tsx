@@ -13,22 +13,18 @@ export default function SkillsSection() {
     lime: {
       header: "text-party-lime",
       dot: "bg-party-lime",
-      tag: "bg-party-lime/15 text-party-lime border-party-lime/30",
     },
     lavender: {
       header: "text-party-lavender",
       dot: "bg-party-lavender",
-      tag: "bg-party-lavender/15 text-party-lavender border-party-lavender/30",
     },
     cream: {
       header: "text-party-cream",
       dot: "bg-party-cream",
-      tag: "bg-party-cream/15 text-party-cream border-party-cream/30",
     },
     sky: {
       header: "text-party-sky",
       dot: "bg-party-sky",
-      tag: "bg-party-sky/15 text-party-sky border-party-sky/30",
     },
   };
 
@@ -48,7 +44,7 @@ export default function SkillsSection() {
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Bahasa pemrograman, framework, database, layanan cloud, dan tools yang digunakan dalam pengembangan proyek maupun pelatihan.
+              Programming languages, frameworks, databases, cloud services, and tools used across engineering projects and training.
             </p>
           </div>
         </ScrollReveal>
@@ -85,22 +81,19 @@ export default function SkillsSection() {
                     {category.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="flex flex-wrap items-center justify-between py-2.5 gap-2"
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2.5"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span className={`w-2 h-2 rounded-full shrink-0 ${style.dot}`} />
+                        <div className="flex items-baseline gap-2.5">
+                          <span className={`w-2 h-2 rounded-full shrink-0 self-center ${style.dot}`} />
                           <span className="text-xs sm:text-sm font-semibold text-party-cream">
                             {skill.name}
                           </span>
+                          {skill.context && (
+                            <span className="text-[11px] font-mono text-party-cream/45">
+                              {skill.context}
+                            </span>
+                          )}
                         </div>
-
-                        {skill.context && (
-                          <span
-                            className={`text-[11px] font-mono px-2.5 py-0.5 rounded-lg border ${style.tag}`}
-                          >
-                            {skill.context}
-                          </span>
-                        )}
                       </div>
                     ))}
                   </div>

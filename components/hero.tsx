@@ -41,7 +41,7 @@ export default function Hero() {
           <span>{education.institution}</span>
           <span className="text-party-border-light">/</span>
           <span className="text-party-lavender font-semibold">
-            {education.major} · IPK 3,95
+            {education.major} · GPA 3.95
           </span>
         </div>
 
@@ -58,14 +58,10 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-party-cream/85 max-w-2xl leading-relaxed">
-              Membangun backend REST API terintegrasi (Java Spring Boot, Midtrans, MySQL),
-              aplikasi mobile berbasis Flutter &amp; Supabase, serta memimpin tim dan mengajar
-              teknologi cloud sebagai{" "}
-              <span className="text-party-lime font-semibold underline decoration-party-lime/50 underline-offset-4">
-                Master Trainer AWS
-              </span>
-              .
+            <p className="text-base sm:text-lg text-party-cream/85 max-w-3xl leading-relaxed">
+              Designing and building Spring Boot backends, cross-platform Flutter apps, and cloud
+              infrastructure for production deployment. Active as an AWS Cloud trainer across
+              universities and a published researcher in an academic journal.
             </p>
 
             {/* Quick Action Buttons */}
@@ -222,7 +218,7 @@ export default function Hero() {
                       </div>
                     </div>
                     <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-olive-850 border border-party-border text-xs font-mono">
-                      <span className="text-party-cream/70">IPK Terkini</span>
+                      <span className="text-party-cream/70">Current GPA</span>
                       <span className="text-party-lime font-bold">{education.gpa}</span>
                     </div>
                   </div>
@@ -231,7 +227,7 @@ export default function Hero() {
                 {activeTab === "focus" && (
                   <div className="space-y-2.5">
                     <p className="text-xs text-party-cream/80 leading-relaxed">
-                      Bidang pengembangan utama yang dikerjakan:
+                      Primary engineering and training focus areas:
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {[

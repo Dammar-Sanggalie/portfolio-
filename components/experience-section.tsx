@@ -41,7 +41,7 @@ export default function ExperienceSection() {
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Pengalaman memimpin tim rekayasa perangkat lunak, mengajar cloud &amp; generative AI, mengelola publikasi organisasi, serta berpartisipasi di hackathon nasional.
+              Experience leading product teams, teaching cloud computing across universities, and competing in national hackathons.
             </p>
           </div>
         </ScrollReveal>

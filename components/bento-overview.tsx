@@ -24,7 +24,7 @@ export default function BentoOverview() {
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Tidak sekadar mengenal bahasa pemrograman — merancang sistem backend, mengintegrasikan database, mengelola tim, hingga deployment.
+              Handling database design, backend logic, team coordination, and production server releases.
             </p>
           </div>
         </ScrollReveal>
@@ -46,10 +46,10 @@ export default function BentoOverview() {
                     REST API Architecture &amp; Database Integration
                   </h3>
                   <p className="text-olive-950/85 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                    Mengembangkan sistem backend menggunakan <strong>Java 21 &amp; Spring Boot</strong>,
-                    pengelolaan database <strong>MySQL &amp; PostgreSQL</strong>, integrasi pembayaran{" "}
-                    <strong>Midtrans sandbox</strong>, hingga deployment ke VPS Ubuntu dengan{" "}
-                    <strong>Nginx</strong>.
+                    Building backend services with <strong>Java 21 &amp; Spring Boot</strong>,
+                    relational databases in <strong>MySQL &amp; PostgreSQL</strong>,{" "}
+                    <strong>Midtrans sandbox</strong> payment integration, and Ubuntu VPS
+                    deployments behind <strong>Nginx</strong>.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-3 border-t border-olive-950/15">
@@ -86,10 +86,10 @@ export default function BentoOverview() {
                   </div>
                   <div className="flex items-baseline gap-2 mb-2">
                     <span className="text-4xl sm:text-5xl font-black tracking-tight">
-                      3,95
+                      3.95
                     </span>
                     <span className="text-sm font-bold text-olive-950/70 font-mono">
-                      / 4.00 IPK
+                      / 4.00 GPA
                     </span>
                   </div>
                   <h4 className="text-xl font-bold mb-1.5">{education.institution}</h4>
@@ -101,7 +101,7 @@ export default function BentoOverview() {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-olive-950/15 flex items-center justify-between text-xs font-bold font-mono">
-                  <span>FAKULTAS TEKNIK</span>
+                  <span>FACULTY OF ENGINEERING</span>
                   <span>SURABAYA, ID</span>
                 </div>
               </div>
@@ -123,10 +123,10 @@ export default function BentoOverview() {
                     Master Trainer — Yayasan Sagasitas Indonesia
                   </h3>
                   <p className="text-olive-950/85 text-sm leading-relaxed mb-4">
-                    Mengajar ratusan peserta (mahasiswa dan guru) secara online maupun offline mengenai{" "}
-                    <strong>AWS Cloud Computing Fundamentals</strong>, penggunaan{" "}
-                    <strong>AWS Skill Builder</strong>, serta pengenalan Generative AI dan{" "}
-                    <strong>AWS PartyRock</strong> di Universitas Pancasila, IPB, dan Yogyakarta.
+                    Teaching hundreds of university students and school teachers online and
+                    offline on <strong>AWS Cloud Computing Fundamentals</strong>,{" "}
+                    <strong>AWS Skill Builder</strong>, and Generative AI with{" "}
+                    <strong>AWS PartyRock</strong> across Surabaya, Jakarta, Bogor, and Yogyakarta.
                   </p>
                 </div>
                 <div className="bg-olive-950/5 p-3.5 rounded-2xl border border-olive-950/15 flex items-center justify-between text-xs font-mono">
@@ -152,9 +152,9 @@ export default function BentoOverview() {
                     Project Manager — Diginesa
                   </h3>
                   <p className="text-party-cream/80 text-sm leading-relaxed mb-4">
-                    Memimpin tim beranggotakan 4–5 orang dalam pengerjaan platform{" "}
-                    <strong>Kost Finder</strong>. Mengatur koordinasi progres, memeriksa repository
-                    GitHub dan implementasi tim, memantau bug, serta mengawal hingga tahap deployment.
+                    Led a 4–5 member engineering team on <strong>Kost Finder</strong>. Managed
+                    sprint coordination, GitHub repository reviews, bug tracking, and final
+                    deployment.
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-xs font-mono pt-3 border-t border-party-border">
