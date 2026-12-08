@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local CV sources and drafts; keep only the PDFs served by the site
+/cv/
+/public/CV_*.pdf
+!/public/CV_Dammar_Sanggalie.pdf
+!/public/CV_Dammar_Sanggalie_EN.pdf
+!/public/CV_Dammar_Sanggalie_ID.pdf

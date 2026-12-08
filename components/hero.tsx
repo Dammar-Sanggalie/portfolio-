@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, Mail, Layers, Download } from "lucide-react";
+import { ArrowDownRight, ChevronDown, Mail, Layers, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 import { ParallaxLayer } from "@/components/scroll-motion";
@@ -47,7 +47,7 @@ export default function Hero() {
 
         {/* Multi-Plane Parallax Grid: Headline + Profile Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
-          <ParallaxLayer speed={0.08} desktopOnly className="lg:col-span-7 space-y-5">
+          <ParallaxLayer speed={0.08} desktopOnly className="lg:col-span-7 z-20 space-y-5">
             <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-black tracking-tight text-party-cream leading-[1.06]">
               Hi, I&apos;m{" "}
               <span className="inline-block bg-party-lime text-olive-950 px-3.5 py-1 rounded-2xl border-2 border-olive-950 party-shadow-ink mt-1">
@@ -82,15 +82,48 @@ export default function Hero() {
                 Profile Explorer
               </Link>
 
-              <a
-                href={profile.cvUrl}
-                download="CV_Dammar_Sanggalie.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-party-cream text-olive-950 font-bold text-sm tracking-wide uppercase border-2 border-olive-950 party-shadow-ink hover:bg-party-cream-dark transition-all active:translate-x-0.5 active:translate-y-0.5"
-                aria-label="Download CV Dammar Sanggalie (PDF)"
-              >
-                <Download className="w-4 h-4" />
-                Download CV
-              </a>
+              <details className="group relative">
+                <summary
+                  aria-label="Choose a CV language to download"
+                  className="inline-flex cursor-pointer list-none items-center gap-2 rounded-2xl border-2 border-olive-950 bg-party-cream px-6 py-3 text-sm font-bold uppercase tracking-wide text-olive-950 party-shadow-ink transition-all hover:bg-party-cream-dark active:translate-x-0.5 active:translate-y-0.5"
+                >
+                  <Download className="h-4 w-4" />
+                  Download CV
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+
+                <div className="absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl border-2 border-party-border bg-olive-850 p-2 party-shadow-ink-lg">
+                  <p className="px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-party-lime">
+                    Choose language
+                  </p>
+                  <a
+                    href="/CV_Dammar_Sanggalie_EN.pdf"
+                    download="CV_Dammar_Sanggalie_EN.pdf"
+                    onClick={(event) =>
+                      event.currentTarget.closest("details")?.removeAttribute("open")
+                    }
+                    className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-party-cream transition-colors hover:bg-olive-750 hover:text-party-lime"
+                  >
+                    <span>English</span>
+                    <span className="flex items-center gap-2 font-mono text-[10px] text-party-cream/55 group-hover:text-party-lime">
+                      EN <Download className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                  <a
+                    href="/CV_Dammar_Sanggalie_ID.pdf"
+                    download="CV_Dammar_Sanggalie_ID.pdf"
+                    onClick={(event) =>
+                      event.currentTarget.closest("details")?.removeAttribute("open")
+                    }
+                    className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-party-cream transition-colors hover:bg-olive-750 hover:text-party-lime"
+                  >
+                    <span>Bahasa Indonesia</span>
+                    <span className="flex items-center gap-2 font-mono text-[10px] text-party-cream/55 group-hover:text-party-lime">
+                      ID <Download className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </div>
+              </details>
 
               <div className="flex items-center gap-2">
                 <a
@@ -125,7 +158,7 @@ export default function Hero() {
           </ParallaxLayer>
 
           {/* Right Column: Interactive Profile Card on Counter-Parallax Plane */}
-          <ParallaxLayer speed={-0.14} desktopOnly className="lg:col-span-5">
+          <ParallaxLayer speed={-0.14} desktopOnly className="lg:col-span-5 z-10">
             <div className="rounded-3xl bg-party-card border-2 border-party-border party-shadow-ink-lg overflow-hidden">
               {/* Top Bar */}
               <div className="px-5 py-3.5 bg-olive-850 border-b border-party-border">
