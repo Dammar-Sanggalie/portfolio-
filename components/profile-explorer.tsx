@@ -19,8 +19,18 @@ function findMatchingTopic(query: string): { topic: ProfileExplorerTopic; matche
   for (const topic of topics) {
     let score = 0;
     for (const kw of topic.keywords) {
-      if (q.includes(kw)) {
-        score += kw.length;
+      const keyword = kw.toLowerCase();
+      if (!keyword) continue;
+
+      if (q === keyword) {
+        // Kecocokan persis paling kuat
+        score += keyword.length * 4;
+      } else if (q.includes(keyword)) {
+        // Query memuat keyword (mis. "bisa flutter dong" -> flutter)
+        score += keyword.length;
+      } else if (keyword.includes(q) && q.length >= 3) {
+        // Keyword memuat query (mis. "spring bo" -> "spring boot")
+        score += q.length * 0.5;
       }
     }
     if (score > bestScore) {
@@ -37,21 +47,21 @@ function findMatchingTopic(query: string): { topic: ProfileExplorerTopic; matche
     matched: false,
     topic: {
       id: "custom",
-      label: "Ringkasan Umum",
+      label: "General Summary",
       keywords: [],
-      summaryTitle: `Profil Dammar Sanggalie — Topik "${query}"`,
+      summaryTitle: `Dammar Sanggalie — Topic "${query}"`,
       summaryText:
-        `Dammar Sanggalie adalah mahasiswa S1 Teknik Informatika UNESA (IPK 3,95) di Surabaya yang berfokus pada pengembangan web & mobile, backend REST API (Java Spring Boot & MySQL), Flutter + Supabase, kepemimpinan proyek (Diginesa), serta pelatihan AWS Cloud (Yayasan Sagasitas Indonesia).`,
+        "Dammar Sanggalie is an Informatics Engineering student at UNESA (GPA 3.95) based in Surabaya, working across backend engineering (Java Spring Boot & MySQL), mobile development (Flutter & Dart), IoT monitoring (ESP32, MQTT, Go), data & machine learning (Python), and AWS Cloud training.",
       proofNote:
-        "Coba kata kunci spesifik seperti Midtrans, Flutter, Supabase, Diginesa, AWS, SHAP, RFM, atau Hackathon untuk melihat detail bukti proyek yang paling relevan.",
+        "Try keywords such as Midtrans, Flutter, Supabase, ESP32, MQTT, JASIC, SHAP, Diginesa, MNC University, or AWS to view the most relevant project evidence.",
       recommendedProjectId: "event-konser-backend",
-      recommendedProjectLabel: "Event Konser Backend API",
+      recommendedProjectLabel: "Event Konser Project",
       stackTags: ["Spring Boot", "Flutter", "Next.js", "Supabase", "MySQL", "Python"],
     },
   };
 }
 
-const QUICK_KEYWORDS = ["Midtrans", "Supabase RLS", "Diginesa", "SHAP & K-Means", "AWS"];
+const QUICK_KEYWORDS = ["Midtrans", "Flutter", "ESP32 & MQTT", "JASIC", "AWS"];
 
 export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProps) {
   const topics = PORTFOLIO_DATA.explorerTopics;
@@ -71,7 +81,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
   const runSearch = (rawQuery: string) => {
     const trimmed = rawQuery.trim();
     if (!trimmed) {
-      setInputHint("Ketik kata kunci terlebih dahulu atau pilih tab fokus di atas.");
+      setInputHint("Enter a keyword first or select one of the focus tabs above.");
       inputRef.current?.focus();
       return;
     }
@@ -143,7 +153,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
               </h2>
             </div>
             <p className="text-party-cream/75 text-sm sm:text-base max-w-md leading-relaxed">
-              Jelajahi profil, peran, dan rekam jejak teknis Dammar Sanggalie berdasarkan bidang yang sedang Anda cari.
+              Select an area of expertise to view relevant experience, roles, and technologies.
             </p>
           </div>
         </ScrollReveal>
@@ -155,7 +165,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
           <div className="rounded-2xl bg-olive-850 border-2 border-party-border p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-party-lime">
-                Pilih Fokus Bidang
+                Select Focus Area
               </span>
               {activeQueryLabel && (
                 <button
@@ -164,7 +174,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
                   className="inline-flex items-center gap-1.5 text-[11px] font-mono text-party-cream/70 hover:text-party-lime transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  Reset ke default
+                  Reset to default
                 </button>
               )}
             </div>
@@ -202,7 +212,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
                     setQueryInput(e.target.value);
                     if (inputHint) setInputHint(null);
                   }}
-                  placeholder="Cari skill atau topik spesifik (misal: Midtrans, Flutter, SHAP, Diginesa)..."
+                  placeholder="Search a skill or topic (e.g., Midtrans, Flutter, SHAP, Diginesa)..."
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-olive-900 border-2 border-party-border text-party-cream placeholder:text-party-cream/40 text-sm font-mono focus:outline-none focus:border-party-lime transition-colors"
                 />
               </div>
@@ -211,14 +221,14 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
                 className="px-5 py-3 rounded-xl bg-party-lime text-olive-950 font-bold text-xs uppercase tracking-wider border-2 border-olive-950 party-shadow-ink hover:bg-party-lime-muted transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
-                Cari Profil
+                Search Profile
               </button>
             </form>
 
             {/* Quick Keywords & Feedback */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-party-cream/55">Coba cepat:</span>
+                <span className="text-party-cream/55">Quick try:</span>
                 {QUICK_KEYWORDS.map((kw) => (
                   <button
                     key={kw}
@@ -235,7 +245,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
                 <span className="text-party-peach">{inputHint}</span>
               ) : activeQueryLabel ? (
                 <span className="text-party-lime">
-                  Menampilkan kecocokan untuk: &quot;{activeQueryLabel}&quot;
+                  Showing match for: &quot;{activeQueryLabel}&quot;
                 </span>
               ) : null}
             </div>
@@ -248,7 +258,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
               <div>
                 <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-olive-950/15">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-olive-950 text-party-lavender">
-                    Ringkasan Peran
+                    Role Summary
                   </span>
                   <button
                     type="button"
@@ -258,12 +268,12 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
                     {copied ? (
                       <>
                         <Check className="w-3 h-3" />
-                        Tersalin
+                        Copied
                       </>
                     ) : (
                       <>
                         <Copy className="w-3 h-3" />
-                        Salin
+                        Copy
                       </>
                     )}
                   </button>
@@ -283,7 +293,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
               <div>
                 <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-olive-950/15">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-olive-950 text-party-cream">
-                    Bukti &amp; Implementasi
+                    Proof &amp; Implementation
                   </span>
                   <Cpu className="w-4 h-4 text-olive-950" />
                 </div>
@@ -303,7 +313,7 @@ export default function ProfileExplorer({ onSelectProject }: ProfileExplorerProp
               <div>
                 <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-party-border">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-party-lime">
-                    Teknologi Terkait
+                    Related Stack
                   </span>
                   <Layers className="w-4 h-4 text-party-lime" />
                 </div>
